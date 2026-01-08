@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Portfólio de Resultados - Eventos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-alt: #0b1120;
+            --card: #020617;
+            --card-alt: #0f172a;
+            --primary: #6366f1;
+            --primary-soft: #4f46e5;
+            --accent: #22c55e;
+            --accent-soft: #16a34a;
+            --danger: #f97373;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-soft: rgba(148, 163, 184, 0.35);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.9);
+            --gold: #eab308;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0, #020617 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 18px 10px 26px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1100px;
+            background: radial-gradient(circle at top, rgba(99,102,241,0.18), transparent 55%),
+                        radial-gradient(circle at bottom, rgba(34,197,94,0.12), transparent 52%),
+                        #020617;
+            border-radius: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(148,163,184,0.35);
+            overflow: hidden;
+        }
+
+        /* Topo / Hero */
+        .top-bar {
+            padding: 20px 22px 18px;
+            background:
+                radial-gradient(circle at 0 0, #22c55e 0, #6366f1 40%, #ec4899 80%);
+            color: #f9fafb;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .top-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            background: rgba(15,23,42,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 16px rgba(15,23,42,0.6);
+        }
+
+        .top-main h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .top-main span {
+            display: block;
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        .top-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 11px;
+        }
+
+        .top-label {
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .top-value {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .badge-soft {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(15,23,42,0.2);
+            background: rgba(15,23,42,0.25);
+            font-size: 11px;
+        }
+
+        .spark {
+            width: 5px;
+            height: 5px;
+            border-radius: 999px;
+            background: #22c55e;
+        }
+
+        /* Conteúdo geral */
+        .content {
+            padding: 14px 18px 20px;
+        }
+
+        /* Navegação */
+        .nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .nav button {
+            flex: 1;
+            min-width: 120px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.4);
+            background: radial-gradient(circle at top, rgba(99,102,241,0.12), transparent 60%);
+            color: var(--text-main);
+            font-size: 12px;
+            padding: 7px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all .18s ease-out;
+        }
+
+        .nav button span.dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(148,163,184,0.7);
+        }
+
+        .nav button.active {
+            background: linear-gradient(135deg, #4f46e5, #22c55e);
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(79,70,229,0.6);
+        }
+
+        .nav button.active span.dot {
+            background: #22c55e;
+        }
+
+        .nav button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.7);
+        }
+
+        /* Cards KPI */
+        .summary-row {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .summary-card {
+            background: radial-gradient(circle at top, rgba(99,102,241,0.26), transparent 60%);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148,163,184,0.45);
+            padding: 10px 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::after {
+            content: "";
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            width: 70px;
+            height: 70px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.28);
+            opacity: 0.35;
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .summary-header .icon {
+            font-size: 15px;
+        }
+
+        .summary-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .summary-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .summary-value.accent {
+            color: var(--accent);
+        }
+
+        .summary-value.danger {
+            color: var(--danger);
+        }
+
+        .summary-value.gold {
+            color: var(--gold);
+        }
+
+        /* Seções */
+        .section {
+            margin-top: 10px;
+            background: radial-gradient(circle at top left, rgba(148,163,184,0.16), transparent 60%);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 9px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(148,163,184,0.35);
+            background: linear-gradient(90deg, rgba(15,23,42,0.94), rgba(15,23,42,0.7));
+            font-size: 12px;
+        }
+
+        .section-header-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .section-header-title .icon {
+            color: var(--primary);
+        }
+
+        .section-header-sub {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .section-body {
+            padding: 10px 14px 12px;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .section-body p {
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .section-body ul {
+            margin-left: 14px;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .section-body li + li {
+            margin-top: 2px;
+        }
+
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, rgba(15,23,42,0.9), rgba(30,64,175,0.9));
+        }
+
+        th, td {
+            padding: 6px 9px;
+            text-align: left;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(148,163,184,0.35);
+            font-size: 11px;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: rgba(15,23,42,0.8);
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(15,23,42,0.6);
+        }
+
+        tbody tr.total-row {
+            background: rgba(30,64,175,0.75);
+            font-weight: 700;
+        }
+
+        td.value {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        td.percent {
+            text-align: right;
+            color: var(--text-muted);
+        }
+
+        /* Layout de páginas de evento */
+        .page-section {
+            display: none;
+            animation: fadeIn .35s ease-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 10px;
+        }
+
+        .event-card {
+            background: radial-gradient(circle at top left, rgba(79,70,229,0.18), transparent 60%);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148,163,184,0.45);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .event-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .event-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .event-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.5);
+            font-size: 11px;
+        }
+
+        /* Rodapé */
+        .footer {
+            margin-top: 12px;
+            padding: 8px 4px 2px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer span.badge {
+            padding: 4px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.5);
+            background: rgba(15,23,42,0.9);
+            color: #e5e7eb;
+        }
+
+        /* Animação */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 860px) {
+            .top-bar {
+                grid-template-columns: 1fr;
+            }
+            .summary-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 10px 4px 22px;
+            }
+            .summary-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- HERO -->
+    <div class="top-bar">
+        <div class="top-main">
+            <div class="top-icon">✨</div>
+            <div>
+                <h1>Portfólio de Resultados em Eventos</h1>
+                <span>Halloween, Carnaval, After e Halloween Parte 2 – resultados reais e comprovados</span>
+            </div>
+        </div>
+        <div class="top-info">
+            <span class="top-label">Eventos analisados</span>
+            <span class="top-value">Halloween 2024, Carnaval, After CNSD 2025, Halloween Parte 2</span>
+            <span class="top-label">Escopo</span>
+            <span class="top-value">Planejamento, operação e prestação de contas</span>
+        </div>
+        <div class="top-info" style="align-items:flex-end;">
+            <span class="top-label">Status</span>
+            <span class="top-value">
+                <span class="badge-soft">
+                    <span class="spark"></span>
+                    Portfólio pronto para contratação
+                </span>
+            </span>
+            <span class="top-label">Foco</span>
+            <span class="top-value">Rentabilidade, organização e transparência</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- Navegação -->
+        <div class="nav">
+            <button class="active" data-target="overview">
+                <span class="dot"></span> Visão geral
+            </button>
+            <button data-target="publico">
+                <span class="dot"></span> Público & Alcance
+            </button>
+            <button data-target="halloween-1">
+                <span class="dot"></span> Halloween 2024
+            </button>
+            <button data-target="carnaval">
+                <span class="dot"></span> Carnaval
+            </button>
+            <button data-target="after">
+                <span class="dot"></span> After CNSD 2025
+            </button>
+            <button data-target="halloween-2">
+                <span class="dot"></span> Halloween Parte 2
+            </button>
+        </div>
+
+        <!-- VISÃO GERAL -->
+        <section id="overview" class="page-section active">
+            <div class="summary-row">
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <span>Receita total</span>
+                        <span class="icon">💰</span>
+                    </div>
+                    <div class="summary-value">R$ 145.402,80</div>
+                    <div class="summary-sub">Soma de todos os eventos</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <span>Despesas totais</span>
+                        <span class="icon">📉</span>
+                    </div>
+                    <div class="summary-value danger">R$ 108.999,66</div>
+                    <div class="summary-sub">Custos consolidados</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <span>Lucro líquido</span>
+                        <span class="icon">📈</span>
+                    </div>
+                    <div class="summary-value accent">R$ 36.403,14</div>
+                    <div class="summary-sub">Margem geral 25,0%</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <span>Eventos analisados</span>
+                        <span class="icon">🎟️</span>
+                    </div>
+                    <div class="summary-value gold">4</div>
+                    <div class="summary-sub">Portfólio com dados reais</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">📊</span>
+                        <span>Comparativo por evento</span>
+                    </div>
+                    <div class="section-header-sub">Receita, despesas, lucro e margem</div>
+                </div>
+                <div class="section-body">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th class="value">Receita (R$)</th>
+                            <th class="value">Despesas (R$)</th>
+                            <th class="value">Lucro (R$)</th>
+                            <th class="percent">Margem (%)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Halloween 2024</td>
+                            <td class="value">42.269,00</td>
+                            <td class="value">34.361,26</td>
+                            <td class="value">7.907,74</td>
+                            <td class="percent">18,7</td>
+                        </tr>
+                        <tr>
+                            <td>Carnaval Chácara Mac</td>
+                            <td class="value">25.405,00</td>
+                            <td class="value">22.211,50</td>
+                            <td class="value">3.193,50</td>
+                            <td class="percent">12,6</td>
+                        </tr>
+                        <tr>
+                            <td>After CNSD 2025</td>
+                            <td class="value">32.555,80</td>
+                            <td class="value">21.867,90</td>
+                            <td class="value">10.687,90</td>
+                            <td class="percent">32,8</td>
+                        </tr>
+                        <tr>
+                            <td>Halloween Parte 2</td>
+                            <td class="value">45.173,00</td>
+                            <td class="value">30.563,00</td>
+                            <td class="value">14.610,00</td>
+                            <td class="percent">32,3</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>TOTAL GERAL</td>
+                            <td class="value">145.402,80</td>
+                            <td class="value">108.999,66</td>
+                            <td class="value">36.403,14</td>
+                            <td class="percent">25,0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <p>
+                        Esses números mostram a capacidade de planejar, executar e fechar eventos com
+                        lucro, mantendo controle total de receitas e despesas e entregando uma visão
+                        clara para sócios e parceiros.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÚBLICO & ALCANCE -->
+        <section id="publico" class="page-section">
+            <div class="section">
+    <div class="section-header">
+        <div class="section-header-title">
+            <span class="icon">👥</span>
+            <span>Público presencial dos eventos</span>
+        </div>
+        <div class="section-header-sub">Participantes em cada festa</div>
+    </div>
+
+<div class="instagram-analytics" style="margin: 24px 0; padding: 28px; background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,197,94,0.15)); border-radius: 24px; border: 2px solid rgba(99,102,241,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+    <h3 style="color: #6366f1; text-align: center; font-size: 20px; margin-bottom: 24px; font-weight: 700;">
+        📱 Análise Detalhada Instagram Profissional (90 dias)
+    </h3>
+
+    <!-- IMAGEM ORIGINAL DO PAINEL -->
+    <div style="text-align: center; margin-bottom: 28px;">
+        <img src="WhatsApp-Image-2026-01-06-at-18.30.49.jpg" 
+             alt="Painel Analytics Instagram - 763k Visualizações, 17k Contas Alcançadas" 
+             style="max-width: 100%; height: 320px; object-fit: cover; border-radius: 20px; border: 3px solid #6366f1; box-shadow: 0 15px 35px rgba(99,102,241,0.3);" />
+        <p style="margin-top: 10px; color: #9ca3af; font-size: 13px; font-style: italic;">
+            Screenshot real do painel • Jan 2026 [file:3]
+        </p>
+    </div>
+
+    <!-- GRÁFICOS INTERATIVOS DETALHADOS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px;">
+
+        <!-- GRÁFICO 1: Visualizações Totais -->
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: #22c55e; margin-bottom: 12px;">📈 Visualizações</h4>
+            <canvas id="graficoViz" style="height: 220px; width: 100%;"></canvas>
+            <p style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 8px;"><strong>763.124</strong> em 90 dias (99.3% orgânico)</p>
+        </div>
+
+        <!-- GRÁFICO 2: Contas Alcançadas -->
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: #eab308; margin-bottom: 12px;">🌐 Contas Alcançadas</h4>
+            <canvas id="graficoContas" style="height: 220px; width: 100%;"></canvas>
+            <p style="text-align: center; color: #9ca3af; font-size: 12px; margin-top: 8px;"><strong>+124%</strong> crescimento</p>
+        </div>
+
+        <!-- GRÁFICO 3: Origem do Público -->
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: #ec4899; margin-bottom: 12px;">👥 Fonte do Alcance</h4>
+            <canvas id="graficoOrigem" style="height: 220px; width: 100%;"></canvas>
+        </div>
+    </div>
+
+    <!-- TABELA RESUMO EXECUTIVA -->
+    <table style="width: 100%; font-size: 13px; margin-top: 20px; background: rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden;">
+        <thead style="background: linear-gradient(90deg, #6366f1, #22c55e);">
+            <tr style="color: white;"><th>Métrica</th><th>Valor</th><th>Detalhes</th></tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td>Visualizações</td><td><strong>763.124</strong></td><td>0,7% anúncios</td></tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);"><td>Contas Alcançadas</td><td><strong>17.973</strong></td><td>+124% vs período anterior</td></tr>
+            <tr style="background: rgba(34,197,94,0.1); font-weight: 600;"><td>Alcance Orgânico</td><td><strong>99,3%</strong></td><td>Stories 84% + Posts 16%</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Gráfico 1: Visualizações (Gauge style adaptado)
+const ctxViz = document.getElementById("graficoViz").getContext("2d");
+new Chart(ctxViz, {
+    type: "doughnut",
+    data: {
+        labels: ["Orgânico (99.3%)", "Anúncios (0.7%)"],
+        datasets: [{ data: [99.3, 0.7], backgroundColor: ["#22c55e", "#9ca3af"], borderWidth: 0 }]
+    },
+    options: { responsive: true, cutout: "80%", plugins: { legend: { position: "bottom" } } }
+});
+
+// Gráfico 2: Crescimento contas alcançadas
+const ctxContas = document.getElementById("graficoContas").getContext("2d");
+new Chart(ctxContas, {
+    type: "bar",
+    data: {
+        labels: ["Período Anterior", "Atual (+124%)"],
+        datasets: [{ label: "Contas", data: [8000, 17973], backgroundColor: ["#9ca3af", "#eab308"] }]
+    },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+
+// Gráfico 3: Origem público
+const ctxOrigem = document.getElementById("graficoOrigem").getContext("2d");
+new Chart(ctxOrigem, {
+    type: "pie",
+    data: {
+        labels: ["Seguidores (57.8%)", "Não Seguidores (42.2%)"],
+        datasets: [{ data: [57.8, 42.2], backgroundColor: ["#6366f1", "#ec4899"] }]
+    },
+    options: { responsive: true }
+});
+</script>
+tion-header">
+                    <div class="section-header-title">
+                        <span class="icon">👥</span>
+                        <span>Público presencial dos eventos</span>
+                    </div>
+                    <div class="section-header-sub">Participantes em cada festa</div>
+                </div>
+                <div class="section-body">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th class="value">Público estimado</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Halloween 2024</td>
+                            <td class="value">800+</td>
+                        </tr>
+                        <tr>
+                            <td>Carnaval Chácara Mac</td>
+                            <td class="value">600+</td>
+                        </tr>
+                        <tr>
+                            <td>After CNSD 2025</td>
+                            <td class="value">700+</td>
+                        </tr>
+                        <tr>
+                            <td>Halloween Parte 2</td>
+                            <td class="value">1.000+</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>TOTAL</td>
+                            <td class="value">3.100+ pessoas</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        Os eventos somam mais de 3.100 participantes presenciais, reforçando capacidade
+                        de atração de público e operação de alto fluxo com segurança e organização.
+                    </p>
+                </div>
+            </div>
+
+            <div class="section" style="margin-top:10px;">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">📱</span>
+                        <span>Alcance digital – Instagram</span>
+                    </div>
+                    <div class="section-header-sub">Painel profissional – últimos 90 dias</div>
+                </div>
+                <div class="section-body">
+                    <div class="summary-row" style="grid-template-columns: repeat(3,minmax(0,1fr));">
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <span>Visualizações de conteúdo</span>
+                                <span class="icon">👁️</span>
+                            </div>
+                            <div class="summary-value">763.124</div>
+                            <div class="summary-sub">Apenas 0,7% via anúncios</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <span>Contas alcançadas</span>
+                                <span class="icon">📊</span>
+                            </div>
+                            <div class="summary-value accent">17.973</div>
+                            <div class="summary-sub">+124% em relação ao período anterior</div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-header">
+                                <span>Origem do público</span>
+                                <span class="icon">🌎</span>
+                            </div>
+                            <div class="summary-sub">57,8% seguidores</div>
+                            <div class="summary-sub">42,2% não seguidores</div>
+                        </div>
+                    </div>
+
+                    <p>
+                        O perfil profissional mantém um alcance forte e consistente, com mais de
+                        763 mil visualizações em 90 dias, crescimento de 124% em contas alcançadas
+                        e quase todo o resultado vindo de conteúdo orgânico, reforçando a força de divulgação dos eventos.
+                    </p>
+
+                    <div style="margin-top:10px; text-align:center;">
+                        <img src="WhatsApp-Image-2026-01-06-at-18.30.49.jpg"
+                             alt="Painel profissional do Instagram - visualizações e alcance dos últimos 90 dias"
+                             style="max-width:100%; border-radius:16px; border:1px solid rgba(148,163,184,0.4);" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALLOWEEN 2024 -->
+        <section id="halloween-1" class="page-section">
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-tag">Evento temático · Chácara Mac</div>
+                    <div class="event-title">Halloween 2024</div>
+                    <div class="event-meta">Experiência completa de Halloween com atrações, som, luz, efeitos e bar.</div>
+                    <div class="pill-row">
+                        <div class="pill">Planejamento e operação</div>
+                        <div class="pill">Prestação de contas em HTML</div>
+                        <div class="pill">Controle por categoria de despesa</div>
+                    </div>
+                </div>
+                <div class="summary-row" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin:0;">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Receita</span>
+                            <span class="icon">💰</span>
+                        </div>
+                        <div class="summary-value">R$ 42.269,00</div>
+                        <div class="summary-sub">Total arrecadado</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Despesas</span>
+                            <span class="icon">🧾</span>
+                        </div>
+                        <div class="summary-value danger">R$ 34.361,26</div>
+                        <div class="summary-sub">Custos do evento</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Lucro</span>
+                            <span class="icon">📈</span>
+                        </div>
+                        <div class="summary-value accent">R$ 7.907,74</div>
+                        <div class="summary-sub">Margem 18,7%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">🎯</span>
+                        <span>Destaques do projeto</span>
+                    </div>
+                    <div class="section-header-sub">Organização, experiência e resultado</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Estrutura completa com atrações, som, luz, efeitos especiais e filmaker, gerida em categorias claras de custo.</li>
+                        <li>Relatório final em HTML responsivo, com resumo financeiro, tabela de despesas e cálculo do lucro para apresentação a sócios.</li>
+                        <li>Evento temático grande, mantido com resultado positivo e transparência total na prestação de contas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARNAVAL -->
+        <section id="carnaval" class="page-section">
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-tag">Festa de temporada · Chácara Mac</div>
+                    <div class="event-title">Carnaval</div>
+                    <div class="event-meta">Período intenso com foco em operação segura e experiência do público.</div>
+                    <div class="pill-row">
+                        <div class="pill">Equipe e segurança</div>
+                        <div class="pill">Estrutura e decoração</div>
+                        <div class="pill">Taxas e regularização</div>
+                    </div>
+                </div>
+                <div class="summary-row" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin:0;">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Receita</span>
+                            <span class="icon">💰</span>
+                        </div>
+                        <div class="summary-value">R$ 25.405,00</div>
+                        <div class="summary-sub">Entradas da festa</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Despesas</span>
+                            <span class="icon">🧾</span>
+                        </div>
+                        <div class="summary-value danger">R$ 22.211,50</div>
+                        <div class="summary-sub">Funcionários, estrutura e taxas</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Lucro</span>
+                            <span class="icon">📈</span>
+                        </div>
+                        <div class="summary-value accent">R$ 3.193,50</div>
+                        <div class="summary-sub">Margem 12,6%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">🧮</span>
+                        <span>Investimentos e resultado</span>
+                    </div>
+                    <div class="section-header-sub">Estrutura, equipe e regularização</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Investimento forte em funcionários, atração, som/luz e segurança, garantindo operação estruturada durante o período de Carnaval.</li>
+                        <li>Despesas organizadas por categoria: bebida, comida, gelo, decoração, taxas de prefeitura/Alvará, transporte e outros.</li>
+                        <li>Mesmo com altos custos operacionais, o evento fechou com lucro, mostrando controle cuidadoso de gastos em um cenário de risco maior.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- AFTER CNSD 2025 -->
+        <section id="after" class="page-section">
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-tag">Pós-evento escolar · CNSD 2025</div>
+                    <div class="event-title">After CNSD 2025</div>
+                    <div class="event-meta">After com foco em público jovem, bar e experiência de pista.</div>
+                    <div class="pill-row">
+                        <div class="pill">Alta margem de lucro</div>
+                        <div class="pill">Ingressos via PIX</div>
+                        <div class="pill">Despesas otimizadas</div>
+                    </div>
+                </div>
+                <div class="summary-row" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin:0;">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Receita</span>
+                            <span class="icon">💰</span>
+                        </div>
+                        <div class="summary-value">R$ 32.555,80</div>
+                        <div class="summary-sub">Entradas do evento</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Despesas</span>
+                            <span class="icon">🧾</span>
+                        </div>
+                        <div class="summary-value danger">R$ 21.867,90</div>
+                        <div class="summary-sub">Custos operacionais</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Lucro</span>
+                            <span class="icon">🏆</span>
+                        </div>
+                        <div class="summary-value accent">R$ 10.687,90</div>
+                        <div class="summary-sub">Margem 32,8%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">🚀</span>
+                        <span>Por que esse evento é forte</span>
+                    </div>
+                    <div class="section-header-sub">Eficiência e rentabilidade</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Receitas organizadas a partir de PIX filtrados, separando convites individuais e de grupo, garantindo visão clara de venda de ingressos.</li>
+                        <li>Despesas bem distribuídas entre bebida, atrações, equipe, aluguel, efeitos especiais, taxas, touro mecânico, decoração e transporte.</li>
+                        <li>Margem de lucro de 32,8%, demonstrando planejamento financeiro eficiente e foco em rentabilidade sem perder a qualidade da entrega.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALLOWEEN PARTE 2 -->
+        <section id="halloween-2" class="page-section">
+            <div class="event-grid">
+                <div class="event-card">
+                    <div class="event-tag">Evento temático · Chácara On Folclore</div>
+                    <div class="event-title">Halloween Parte 2</div>
+                    <div class="event-meta">Maior lucro absoluto do portfólio, unindo ingressos fortes e bar ativo.</div>
+                    <div class="pill-row">
+                        <div class="pill">Maior faturamento</div>
+                        <div class="pill">Bar + ingressos</div>
+                        <div class="pill">Estrutura completa</div>
+                    </div>
+                </div>
+                <div class="summary-row" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin:0;">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Receita</span>
+                            <span class="icon">💰</span>
+                        </div>
+                        <div class="summary-value">R$ 45.173,00</div>
+                        <div class="summary-sub">Ingressos R$ 41.631 + Bar R$ 3.542</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Despesas</span>
+                            <span class="icon">🧾</span>
+                        </div>
+                        <div class="summary-value danger">R$ 30.563,00</div>
+                        <div class="summary-sub">Estrutura, equipe e operação</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <span>Lucro</span>
+                            <span class="icon">🥇</span>
+                        </div>
+                        <div class="summary-value gold">R$ 14.610,00</div>
+                        <div class="summary-sub">Margem 32,3% – melhor resultado</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-title">
+                        <span class="icon">⭐</span>
+                        <span>Evento destaque do portfólio</span>
+                    </div>
+                    <div class="section-header-sub">Maior lucro e grande entrega</div>
+                </div>
+                <div class="section-body">
+                    <ul>
+                        <li>Combinação eficiente de receita de ingressos com um bar bem trabalhado, aumentando o faturamento total do evento.</li>
+                        <li>Despesas distribuídas entre bebidas, higiene, segurança, atrações, som/iluminação, equipe, aluguel, efeitos especiais, equipamentos, gelo, transporte e marketing.</li>
+                        <li>Lucro de R$ 14.610,00 com margem acima de 32%, mostrando capacidade de escalar faturamento sem perder rentabilidade nem organização.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <div class="footer">
+            <span>Portfólio financeiro e de público de eventos – pronto para apresentação profissional.</span>
+            <span class="badge">Disponível para novos projetos e parcerias</span>
+        </div>
+    </div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.nav button[data-target]');
+const sections = document.querySelectorAll('.page-section');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-target');
+    
+    // Remove active de todas
+    buttons.forEach(b => b.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    
+    // Ativa a clicada
+    btn.classList.add('active');
+    const targetSection = document.getElementById(target);
+    if (targetSection) targetSection.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
+
